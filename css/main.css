@@ -1,0 +1,222 @@
+@keyframes rotateTitle1 {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scaleTitle {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes rotateCircle {
+  0% {
+    transform: scale(1) rotate(0);
+    left: 0;
+  }
+  25% {
+    transform: scale(1.15) rotate(90deg);
+    left: 80px;
+    top: 44px;
+  }
+  50% {
+    transform: scale(1.4) rotate(180deg);
+    left: 180px;
+    top: 90px;
+  }
+  75% {
+    transform: scale(1.15) rotate(270deg);
+    left: 80px;
+    top: 44px;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    left: 0;
+  }
+}
+@keyframes rotateTitle {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes moveBallLeft {
+  0%, 50% {
+    transform: rotate(0) translateX(0);
+  }
+  100% {
+    transform: rotate(30deg) translateX(-35px);
+  }
+}
+@keyframes moveBallRight {
+  0%, 50% {
+    transform: rotate(0) translateX(0);
+  }
+  100% {
+    transform: rotate(-30deg) translateX(35px);
+  }
+}
+@keyframes moveShadowLeft {
+  0%, 50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-35px);
+  }
+}
+@keyframes moveShadowRight {
+  0%, 50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(35px);
+  }
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 17px;
+  background: linear-gradient(#D3C3D3, #121515);
+  color: #28616D;
+  min-height: 100vh;
+}
+
+.header, .main {
+  padding: 20px calc(50vw - 585px);
+}
+
+.title_2 {
+  display: inline-block;
+  animation: scaleTitle 2.5s ease-in-out 3 alternate;
+}
+
+.circle {
+  position: relative;
+  height: 300px;
+  background: linear-gradient(#83e80b, #cd444a);
+  margin: 50px 0;
+}
+.circle__inner {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #cd444a, #83e80b);
+  box-shadow: 0 3px 4px 1px #f1c512;
+  animation: rotateCircle 4.5s linear infinite;
+}
+
+.square {
+  position: relative;
+  margin: 20px 0;
+  height: 280px;
+}
+.square__inner {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: #2F4B4B;
+  overflow: hidden;
+}
+.square__inner::after {
+  content: "Beetroot";
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  color: #fff;
+  background: #804180;
+  font-size: 1.23rem;
+  letter-spacing: 1.8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  animation: scaleText cubic-bezier(0.25, 0.3, 0.25, 1) 0.99s infinite alternate;
+}
+.square__inner::before {
+  content: "";
+  position: absolute;
+  top: -28%;
+  right: -32%;
+  width: 160%;
+  height: 160%;
+  background: conic-gradient(#FFDDFF, #D5A0D5, #975A97, #860F86);
+  animation: rotateTitle linear 1.2s infinite;
+}
+
+.arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 47px;
+  border: 1px solid #323846;
+  background: white;
+  color: #435272;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+.arrow-btn:hover .arrow {
+  display: inline-block;
+  animation: bounceArrow 1s infinite;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.swing {
+  display: flex;
+}
+.swing__item {
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(#1b09a5, #f7f7f7);
+  box-shadow: 0 0 3px 1px #929a92;
+  border-radius: 50%;
+}
+.swing__item_left {
+  animation: moveBallLeft 0.6s ease-in-out infinite alternate;
+}
+.swing__item_right {
+  animation: moveBallRight 0.6s ease-in-out 0.6s infinite alternate;
+}
+
+.shadow {
+  display: flex;
+  padding-top: 24px;
+}
+.shadow__item {
+  width: 35px;
+  height: 0.55em;
+  background: linear-gradient(rgba(27, 9, 165, 0.3764705882), rgba(247, 247, 247, 0.2862745098));
+  box-shadow: 0 0 3px 1px rgba(146, 154, 146, 0.2705882353);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.shadow__item_left {
+  animation: moveShadowLeft 0.6s ease-in-out infinite alternate;
+}
+.shadow__item_right {
+  animation: moveShadowRight 0.6s ease-in-out 0.6s infinite alternate;
+}/*# sourceMappingURL=main.css.map */
